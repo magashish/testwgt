@@ -1,8 +1,8 @@
 <!-- =====================================================
-     PAINTING SERVICES GRID
+     PAINTING SERVICES GRID — photo-based cards
 ===================================================== -->
 <section class="section-services" id="services" aria-labelledby="services-heading">
-  <div class="container" style="position:relative;z-index:2;">
+  <div class="container">
 
     <div class="services-header fade-up">
       <span class="section-label">What We Do</span>
@@ -10,30 +10,48 @@
         Expert Painting Services<br>
         <span class="paint-underline">for Every Project</span>
       </h2>
-      <p class="text-muted mt-3" style="max-width:580px;margin-inline:auto;">
-        From single-room refreshes to full commercial repaints, our crew has the skills, tools, and passion to deliver a flawless finish every time.
+      <p class="mt-3" style="max-width:580px;margin-inline:auto;color:var(--text-muted);">
+        From single-room refreshes to full commercial repaints, our crew delivers a flawless
+        finish every time — with high-quality materials and no hidden costs.
       </p>
     </div>
 
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
       <?php foreach ($services as $i => $svc): ?>
         <div class="col fade-up" data-delay="<?= min($i + 1, 6) ?>">
-          <article class="service-card" aria-label="<?= htmlspecialchars($svc['name']) ?> service">
-            <!-- Paint chip top — unique color per card -->
-            <span class="service-card-chip"
-                  style="background:<?= htmlspecialchars($svc['chip']) ?>;"
-                  aria-hidden="true"></span>
-            <div class="service-card-body">
-              <div class="service-icon" aria-hidden="true">
-                <i class="bi <?= htmlspecialchars($svc['icon']) ?>"></i>
+          <article class="service-card"
+                   aria-label="<?= htmlspecialchars($svc['name']) ?> service">
+
+            <!-- Photo area with gradient overlay -->
+            <div class="service-card-img"
+                 style="background-image:url('/assets/img/services/<?= htmlspecialchars($svc['slug']) ?>.webp');"
+                 role="img"
+                 aria-label="<?= htmlspecialchars($svc['name']) ?> project photo">
+
+              <!-- Paint chip strip — unique color per card -->
+              <span class="service-card-chip"
+                    style="background:<?= htmlspecialchars($svc['chip']) ?>;"
+                    aria-hidden="true"></span>
+
+              <div class="service-card-img-overlay" aria-hidden="true"></div>
+
+              <!-- Service name overlaid on photo -->
+              <div class="service-card-img-title">
+                <i class="bi <?= htmlspecialchars($svc['icon']) ?>" aria-hidden="true"></i>
+                <h3><?= htmlspecialchars($svc['name']) ?></h3>
               </div>
-              <h3><?= htmlspecialchars($svc['name']) ?></h3>
+            </div>
+
+            <!-- Description + link below photo -->
+            <div class="service-card-body">
               <p><?= htmlspecialchars($svc['short']) ?></p>
-              <a href="/services.php#<?= htmlspecialchars($svc['slug']) ?>" class="service-card-link">
+              <a href="/services.php#<?= htmlspecialchars($svc['slug']) ?>"
+                 class="service-card-link">
                 Learn More
                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
+
           </article>
         </div>
       <?php endforeach; ?>

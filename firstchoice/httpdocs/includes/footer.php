@@ -10,8 +10,15 @@
 
         <!-- Brand column -->
         <div class="col-lg-4">
-          <a href="/" class="footer-logo" aria-label="<?= SITE_NAME ?> — Home">
-            <span class="logo-text logo-text--light"><?= SITE_NAME ?></span>
+          <a href="/" class="footer-logo d-inline-block" aria-label="<?= SITE_NAME ?> — Home">
+            <img
+              src="/assets/img/logo-white.png"
+              alt="<?= SITE_NAME ?> logo"
+              width="180"
+              height="auto"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"
+            >
+            <span class="logo-text logo-text--light" style="display:none;"><?= SITE_NAME ?></span>
           </a>
           <p class="footer-tagline mt-3">
             Premium residential and commercial painting services. Quality you can see, service you can trust.

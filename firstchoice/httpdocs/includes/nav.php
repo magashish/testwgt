@@ -3,39 +3,46 @@
 ===================================================== -->
 <header class="site-header" id="siteHeader" role="banner">
 
-  <!-- Top bar -->
+  <!-- Top contact bar -->
   <div class="header-topbar d-none d-md-block">
-    <div class="container d-flex justify-content-end align-items-center gap-4">
+    <div class="container">
       <a href="mailto:<?= SITE_EMAIL ?>" class="topbar-link">
-        <i class="bi bi-envelope me-1" aria-hidden="true"></i><?= SITE_EMAIL ?>
+        <i class="bi bi-envelope" aria-hidden="true"></i><?= SITE_EMAIL ?>
       </a>
       <a href="tel:<?= SITE_PHONE_RAW ?>" class="topbar-link">
-        <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i><?= SITE_PHONE ?>
+        <i class="bi bi-telephone-fill" aria-hidden="true"></i><?= SITE_PHONE ?>
       </a>
     </div>
   </div>
 
-  <!-- Main nav -->
+  <!-- Main nav — white bg, cyan accent bottom border -->
   <nav class="navbar navbar-expand-lg" id="mainNav" aria-label="Main navigation">
     <div class="container">
 
-      <!-- Logo -->
+      <!-- Oversized logo — bleeds below navbar into hero -->
       <a class="navbar-brand" href="/" aria-label="<?= SITE_NAME ?> — Home">
-        <!-- Replace with actual logo image once provided -->
-        <span class="logo-text"><?= SITE_NAME ?></span>
+        <img
+          src="/assets/img/logo.png"
+          alt="<?= SITE_NAME ?> logo"
+          class="site-logo"
+          width="265"
+          height="auto"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+        >
+        <span class="logo-text" style="display:none;"><?= SITE_NAME ?></span>
       </a>
 
       <!-- Mobile toggle -->
-      <button class="navbar-toggler" type="button"
+      <button class="navbar-toggler ms-auto" type="button"
               data-bs-toggle="collapse" data-bs-target="#navMenu"
               aria-controls="navMenu" aria-expanded="false"
               aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Links -->
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav mx-auto gap-1" role="list">
+      <!-- Right-aligned nav links -->
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1" role="list">
           <li class="nav-item">
             <a class="nav-link<?= active('index') ?>" href="/">Home</a>
           </li>
@@ -46,20 +53,21 @@
             <a class="nav-link<?= active('services') ?>" href="/services.php">Services</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link<?= active('locations') ?>" href="/locations.php">Locations</a>
+            <a class="nav-link<?= active('locations') ?>" href="/locations.php">Service Areas</a>
           </li>
           <li class="nav-item">
             <a class="nav-link<?= active('contact') ?>" href="/contact.php">Contact</a>
           </li>
         </ul>
 
-        <!-- CTA -->
-        <div class="d-flex align-items-center gap-3 nav-cta">
-          <a href="tel:<?= SITE_PHONE_RAW ?>" class="d-lg-none nav-phone">
-            <i class="bi bi-telephone-fill me-1" aria-hidden="true"></i><?= SITE_PHONE ?>
+        <!-- CTA group -->
+        <div class="nav-cta">
+          <a href="tel:<?= SITE_PHONE_RAW ?>" class="nav-phone d-none d-lg-inline-flex">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i><?= SITE_PHONE ?>
           </a>
-          <a href="/contact.php" class="btn btn-fcp-primary">
-            Request a Quote
+          <a href="/contact.php" class="btn btn-fcp-primary btn-sm">
+            <i class="bi bi-calendar-check" aria-hidden="true"></i>
+            Get a Free Quote
           </a>
         </div>
       </div>
